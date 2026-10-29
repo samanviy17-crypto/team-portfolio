@@ -122,3 +122,18 @@ Approval is required by the user's Phase 9 before pushing local commits or
 publishing the screenshot/log evidence bundle. Issue text and board updates are
 explicitly authorized; they list local paths without pretending those paths are
 already accessible on GitHub. No deployment is proposed.
+
+## Issue #29 follow-up — October 28, 2026
+
+The preceding report remains a historical snapshot. Its published engineering
+evidence was reviewed rather than recreated. See the
+[current technical follow-up](ISSUE-29-REVIEW-2026-10-28.md) for the acceptance
+audit, exact commands, fresh test results and scoped changed-file list.
+No production algorithm defect was found; scoring and API behavior are unchanged.
+A focused browser regression now checks 0/50/100 results, ordered recommendations,
+SQLite/reload persistence and real invalid-input feedback without overwriting old
+screenshots. The [review aid](ISSUE-29-ALGORITHM-REVIEW.md) is AI-assisted;
+the [personal tracing worksheet](ISSUE-29-TRACING-PRACTICE.md) is blank.
+Personal explanation, timed traces/error counts, reflection, review and explicit
+closure approval remain pending. Keep issue #29 OPEN / In Progress. These new
+follow-up files are local/unpublished; no issue, board, PR or deployment was changed.
