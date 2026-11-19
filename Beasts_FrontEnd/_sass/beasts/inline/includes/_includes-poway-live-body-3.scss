@@ -147,3 +147,26 @@
 								font-size: 2.8rem;
 							}
 						}
+
+// The imported -22% offsets overhang the viewport below 1334px.
+// Keep the existing offset once the wide layout has room for it.
+.elementor-page-22 {
+  @include beasts-below(1333px) {
+    .elementor-element.elementor-element-7bddfff > .elementor-widget-container,
+    .elementor-element.elementor-element-4023c78 > .elementor-widget-container {
+      margin-right: 0;
+    }
+  }
+
+  @include beasts-below(map-get($beasts-breakpoints, phone)) {
+    .elementor-element-3590818 > .elementor-widget-wrap {
+      min-width: 0;
+      width: auto;
+      flex: 1 1 0%;
+    }
+
+    .elementor-element.elementor-element-5eab427 .elementor-headline {
+      font-size: clamp(1.5rem, 8vw, 2.625rem);
+    }
+  }
+}
