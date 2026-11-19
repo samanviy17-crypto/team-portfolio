@@ -84,3 +84,10 @@ _notebooks/**/*_content.md
 
 # Claude Code session artifacts
 .claude/
+
+# Local Jekyll/Ruby Sass compiler caches
+.sass-cache/
+
+# Local deployment verification transcripts
+/docs/pnec-deployment/2026-11-12/jekyll-build-latest.log
+/docs/pnec-deployment/2026-11-12/pnec-tests-latest.log
