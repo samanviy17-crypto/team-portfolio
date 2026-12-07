@@ -146,6 +146,13 @@ import { pythonURI, javaURI, fetchOptions } from '{{site.baseurl}}/assets/js/api
   const fontSizeSelect = container.querySelector('.fontSizeSelect');
   const outputDiv = container.querySelector('.output-content');
   const execTimeSpan = container.querySelector('.execTime');
+
+  {% if page.browser_python %}
+  if (!editor) {
+    outputDiv.textContent = 'The editor could not load. Open View IPYNB Source to run this code in Python 3.';
+    return;
+  }
+  {% endif %}
   const codeExecutor = new CodeExecutor({
     editor,
     outputElement: outputDiv,
@@ -222,10 +229,6 @@ import { pythonURI, javaURI, fetchOptions } from '{{site.baseurl}}/assets/js/api
   langSelect.setAttribute('aria-label', 'Runner language');
   fontSizeSelect.setAttribute('aria-label', 'Code font size');
   outputDiv.setAttribute('role', 'status');
-  if (!editor) {
-    outputDiv.textContent = 'The editor could not load. Open View IPYNB Source to run this code in Python 3.';
-    return;
-  }
   editor.getInputField().setAttribute('aria-label', 'Code editor');
   const scrollArea = editor.getScrollerElement();
   scrollArea.tabIndex = 0;
