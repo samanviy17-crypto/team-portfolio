@@ -65,7 +65,7 @@ Check if this is a course lesson and determine which course context to use
 
         <div class="lesson-body">
           {%- if page.toc -%}
-          {% include toc.html html=content %}
+          {% include toc.html html=content h_max=page.toc_max_depth %}
           {%- endif -%}
 
           {%- if page.submenu -%}
@@ -1158,7 +1158,7 @@ Check if this is a course lesson and determine which course context to use
 
   <div class="post-content e-content" itemprop="articleBody">
     {%- if page.toc -%}
-    {% include toc.html html=content %}
+    {% include toc.html html=content h_max=page.toc_max_depth %}
     {%- endif -%}
 
     {%- if page.submenu -%}

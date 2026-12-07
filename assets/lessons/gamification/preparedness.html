@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preparedness Journey demo</title>
+<link rel="icon" href="data:,">
+<main>
+  <h1>Preparedness Journey demo</h1>
+  <p id="instructions">Record a checklist action and reload the page to see how progress is saved.</p>
+  <fieldset id="tasks" disabled>
+    <legend>Checklist</legend>
+    <button type="button" data-task="water">Store water</button>
+    <button type="button" data-task="contacts">Write down emergency contacts</button>
+    <button type="button" data-task="drill">Practice a household drill</button>
+  </fieldset>
+  <label for="preparedness">Checklist progress</label>
+  <progress id="preparedness" max="100" value="0"></progress>
+  <p id="summary" role="status">Loading saved progress…</p>
+</main>
+<script>
+  const tasks = document.querySelector('#tasks');
+  const buttons = [...tasks.querySelectorAll('button')];
+  const meter = document.querySelector('#preparedness');
+  const summary = document.querySelector('#summary');
+  const browserMode = location.pathname.endsWith('/preparedness.html');
+  const storageKey = 'pnec-classroom-preparedness-v1';
+  document.querySelector('#instructions').textContent = browserMode
+    ? 'Browser demo. Progress is saved on this device. Use the Flask version to see the same actions saved through an API in SQLite.'
+    : 'Flask demo. Progress is saved in SQLite. Reload the page to read it back through the API.';
+
+  let busy = false;
+
+  function browserProgress(task) {
+    const completed = new Set(JSON.parse(localStorage.getItem(storageKey) || '[]'));
+    if (task) {
+      completed.add(task);
+      localStorage.setItem(storageKey, JSON.stringify([...completed]));
+    }
+    const valid = buttons.map(button => button.dataset.task).filter(id => completed.has(id));
+    const points = valid.length * 10;
+    return {
+      completed: valid,
+      points,
+      level: 1 + Math.floor(points / 20),
+      percent: Math.round(100 * valid.length / buttons.length),
+      badge: valid.length >= 2 ? 'First Steps' : null,
+    };
+  }
+
+  async function apiProgress(task) {
+    const response = await fetch(task ? '/api/progress/' + task : '/api/progress', {
+      method: task ? 'PUT' : 'GET',
+      cache: 'no-store',
+    });
+    if (!response.ok) throw new Error('The server could not load progress.');
+    return response.json();
+  }
+
+  async function update(task) {
+    if (busy) return;
+    busy = true;
+    try {
+      const data = browserMode ? browserProgress(task) : await apiProgress(task);
+      for (const button of buttons) {
+        button.setAttribute('aria-disabled', String(data.completed.includes(button.dataset.task)));
+      }
+      meter.value = data.percent;
+      summary.textContent = data.completed.length + ' of ' + buttons.length + ' complete (' +
+        data.percent + '%). ' + data.points + ' points · Level ' + data.level + ' · ' + (data.badge ?? 'No badge yet');
+    } catch {
+      summary.textContent = browserMode
+        ? 'Browser storage is unavailable. Allow site storage and reload to retry.'
+        : 'Progress could not be saved or loaded. Reload the page or try the action again.';
+    } finally {
+      tasks.disabled = false;
+      busy = false;
+    }
+  }
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      if (button.getAttribute('aria-disabled') !== 'true') update(button.dataset.task);
+    });
+  }
+  update();
+</script>
+</html>

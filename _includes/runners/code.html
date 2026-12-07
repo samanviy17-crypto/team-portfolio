@@ -218,8 +218,42 @@ import { pythonURI, javaURI, fetchOptions } from '{{site.baseurl}}/assets/js/api
 
   codeExecutor.bindCopyOutput(container.querySelector('[data-hook="copy-output"]'));
 
+  {% if page.browser_python %}
+  langSelect.setAttribute('aria-label', 'Runner language');
+  fontSizeSelect.setAttribute('aria-label', 'Code font size');
+  outputDiv.setAttribute('role', 'status');
+  if (!editor) {
+    outputDiv.textContent = 'The editor could not load. Open View IPYNB Source to run this code in Python 3.';
+    return;
+  }
+  editor.getInputField().setAttribute('aria-label', 'Code editor');
+  const scrollArea = editor.getScrollerElement();
+  scrollArea.tabIndex = 0;
+  scrollArea.setAttribute('role', 'region');
+  scrollArea.setAttribute('aria-label', 'Scrollable code');
+
+  async function runBrowserPython() {
+    const runButton = container.querySelector('[data-hook="run"]');
+    if (runButton.disabled) return;
+    runButton.disabled = true;
+    outputDiv.textContent = 'Running Python…';
+    execTimeSpan.textContent = '';
+    try {
+      const { runPython } = await import({{ page.browser_python | relative_url | jsonify }});
+      outputDiv.textContent = await runPython(editor.getValue());
+    } catch (error) {
+      outputDiv.textContent = 'Error: ' + error.message;
+    } finally {
+      runButton.disabled = false;
+    }
+  }
+  {% endif %}
+
   // Run button logic
   function runCode() {
+    {% if page.browser_python %}
+    if (langSelect.value === "python") return runBrowserPython();
+    {% endif %}
     if (langSelect.value === "pseudocode") {
       const src = editor.getValue();
       if (RobotExecutor.detect(src)) return robotExecutor.run(src);

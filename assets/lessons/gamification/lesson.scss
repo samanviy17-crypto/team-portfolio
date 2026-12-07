@@ -1,0 +1,47 @@
+---
+---
+@import "open-coding/forms/gamification-mcq";
+
+// Loaded only by the Gamification notebooks.
+.lesson-body p a,
+.post-content p a,
+.post-content li a {
+  text-decoration: underline;
+}
+
+.lesson-body th,
+.post-content th {
+  background: #262626;
+  color: #fff;
+}
+
+.code-runner-container .CodeMirror,
+.code-runner-container pre.highlight {
+  background: #262626;
+  color: #f5f5f5;
+}
+
+.code-runner-container .CodeMirror-line span,
+.code-runner-container pre.highlight code span {
+  color: inherit;
+}
+
+.code-runner-container .CodeMirror-line .cm-comment {
+  // The shared CodeMirror theme also sets comment color with !important.
+  color: #c4c4c4 !important;
+}
+
+.code-runner-container pre.highlight .c1 {
+  color: #c4c4c4;
+}
+
+.code-runner-container .CodeMirror-line .cm-keyword,
+.code-runner-container pre.highlight .k {
+  color: #b8d9ff;
+}
+
+.code-runner-container .CodeMirror-line .cm-string,
+.code-runner-container pre.highlight .s,
+.code-runner-container pre.highlight .s2 {
+  color: #f3d69d;
+}

@@ -1,0 +1,36 @@
+<form class="code-runner-container reflection-runner-container"
+      id="gamification-{{ include.id }}">
+  <div class="challenge-box">
+    <h4>Reflection #{{ include.number }}</h4>
+    <label for="gamification-{{ include.id }}-answer">{{ include.prompt }}</label>
+  </div>
+  <div class="editor-container">
+    <textarea class="editor-textarea" id="gamification-{{ include.id }}-answer" rows="4"></textarea>
+    <div class="control-panel">
+      <button type="submit" class="ocs__btn">Save answer</button>
+      <span role="status"></span>
+    </div>
+  </div>
+</form>
+<script>
+(() => {
+  const form = document.getElementById('gamification-{{ include.id }}');
+  const answer = form.querySelector('textarea');
+  const status = form.querySelector('[role="status"]');
+  const key = {{ page.permalink | append: include.id | jsonify }};
+  try {
+    answer.value = localStorage.getItem(key) ?? '';
+  } catch {
+    status.textContent = 'Local storage is unavailable.';
+  }
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    try {
+      localStorage.setItem(key, answer.value);
+      status.textContent = 'Saved on this device.';
+    } catch {
+      status.textContent = 'Copy your answer into your homework to save it.';
+    }
+  });
+})();
+</script>

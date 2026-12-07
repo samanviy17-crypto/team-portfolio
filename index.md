@@ -41,6 +41,8 @@ Hi! My name is Ainsley, joan, and Samanvi
 
 > Foundations in Tech are essential, click to see some of my lesson creations.
 
+[Computer Science Principles lessons]({{ '/navigation/courses/csp/' | relative_url }})
+
 
 <div style="display: flex; flex-wrap: wrap; gap: 10px;">
     <a href="{{site.baseurl}}/code/javascript" style="text-decoration: none;">
